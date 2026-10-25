@@ -1,0 +1,79 @@
+{% extends shell('app') %}
+
+{% block title %}{{ _('Old addresses') }} - {{ _('Admin') }}{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        {% if panel_url %}<li class="breadcrumb-item"><a href="{{ panel_url }}">{{ _('Admin') }}</a></li>{% endif %}
+        <li class="breadcrumb-item active">{{ _('Old addresses') }}</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1 class="h2 mb-1"><b>{{ _('Old addresses') }}</b></h1>
+    <p class="text-muted mb-0">
+        {{ _('Addresses the site answered once and answers otherwise now: a permanent redirect (301, 308) to where it went, or gone (410). Each answers only when nothing else does.') }}
+        {{ _('Redirected: %(redirects)s. Gone: %(gone)s.', redirects=counts.get(301, 0) + counts.get(308, 0), gone=counts.get(410, 0)) }}
+    </p>
+</div>
+
+<form method="GET" action="{{ url_for('legacy_urls.admin_urls') }}" class="card card-body mb-4" role="search">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+            {{ form.q.label(class="form-label") }}
+            {{ form.q(class="form-control", placeholder="/doi/") }}
+        </div>
+        <div class="col-md-3">
+            {{ form.status.label(class="form-label") }}
+            {{ form.status(class="form-select") }}
+        </div>
+        <div class="col-md-3 text-md-end">
+            <a class="btn btn-outline-secondary" href="{{ url_for('legacy_urls.admin_urls') }}">{{ _('Clear') }}</a>
+            <button class="btn btn-primary" type="submit">{{ _('Filter') }}</button>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted small">{{ ngettext('%(num)s address', '%(num)s addresses', total) }}{% if pages > 1 %} · {{ _('page %(page)s of %(pages)s', page=page, pages=pages) }}{% endif %}</p>
+
+{% if rows %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>{{ _('Path') }}</th>
+                <th>{{ _('Answer') }}</th>
+                <th>{{ _('Target') }}</th>
+                <th>{{ _('From') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td><code class="text-break">{{ row.path }}</code></td>
+                <td><span class="badge bg-{{ 'secondary' if row.is_gone else 'primary' }}">{{ row.status }}</span></td>
+                <td>{% if row.target %}<code class="text-break">{{ row.target }}</code>{% endif %}</td>
+                <td class="small text-muted">{{ row.ref or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if previous_url or next_url %}
+<nav aria-label="{{ _('Pages') }}">
+    <ul class="pagination">
+        <li class="page-item{{ ' disabled' if not previous_url }}"><a class="page-link" href="{{ previous_url or '#' }}">{{ _('Previous') }}</a></li>
+        <li class="page-item{{ ' disabled' if not next_url }}"><a class="page-link" href="{{ next_url or '#' }}">{{ _('Next') }}</a></li>
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+    <div class="alert alert-light border">{{ _('No address matches.') }}</div>
+{% endif %}
+
+{% endblock %}

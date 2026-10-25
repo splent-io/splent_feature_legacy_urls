@@ -1,0 +1,28 @@
+--- a/openhubs_spl.uvl	2026-10-25 02:47:34.059442583 +0100
++++ b/openhubs_spl.uvl	2026-10-25 02:47:34.073512783 +0100
+@@ -17,6 +17,8 @@
+ // hub does not trust publishes to review, so it needs a reviewer, curation (GV-2, an optional feature by D10).
+ // errors_* are the choices of OBSERVABILITY_BACKEND and alerts_* those of OBSERVABILITY_ALERT_CHANNELS
+ // (observability 0.1.0): where a product's errors go and who its alerts reach (D20).
++// legacy_urls keeps the addresses a hub used to answer answering: a 301 or 308 to where they went, or 410
++// (CO-2, an optional feature by D10).
+ features
+ 	openhubs_spl
+ 		mandatory
+@@ -106,6 +108,7 @@
+ 									generator {org 'splent-io', package 'splent_feature_generator'}
+ 				optional
+ 					curation {org 'splent-io', package 'splent_feature_curation'}
++					legacy_urls {org 'splent-io', package 'splent_feature_legacy_urls'}
+ 					apidocs {org 'splent-io', package 'splent_feature_apidocs'}
+ 					rating {org 'splent-io', package 'splent_feature_rating'}
+ 					explore {org 'splent-io', package 'splent_feature_explore'}
+@@ -179,6 +182,8 @@
+ 	// curation reviews dataset's publications and withdraws through its services, so it loads after it.
+ 	curation => auth
+ 	curation => dataset
++	// The screen of the old addresses is for administrators.
++	legacy_urls => auth
+ 	rating => auth
+ 	rating => dataset
+ 	explore => dataset

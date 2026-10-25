@@ -1,25 +1,10 @@
-"""
-legacy_urls feature configuration.
+"""legacy_urls feature configuration.
 
-Reads this feature's environment variables into Flask app.config, which is
-what templates and services see.
-
-Every variable read here belongs under [tool.splent.config] in
-pyproject.toml as well, with the same default. That block is how a product
-learns the knob exists and what happens if it leaves it alone, and the two
-disagreeing means behaviour depends on whether product:env --merge has run.
+The feature reads no setting: what each old address answers is its row's.
 
 To regenerate from source code: splent feature:inject-config splent_feature_legacy_urls
 """
 
-# Used once the feature reads environment variables below.
-import os  # noqa: F401
-
 
 def inject_config(app):
-    app.config.update(
-        {
-            # Add your feature's env vars here, e.g.:
-            # "LEGACY_URLS_PATH": os.getenv("LEGACY_URLS_PATH", "legacy_urls"),
-        }
-    )
+    """Nothing to read."""

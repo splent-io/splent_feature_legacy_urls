@@ -1,0 +1,120 @@
+# Spanish translations for splent_feature_legacy_urls.
+# This file is distributed under the same license as the feature,
+# LGPL-3.0-or-later.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-25 01:45+0000\n"
+"PO-Revision-Date: 2026-10-25 01:45+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_legacy_urls/__init__.py:29
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:3
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:9
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:17
+msgid "Old addresses"
+msgstr "Direcciones antiguas"
+
+#: src/splent_io/splent_feature_legacy_urls/forms.py:14
+msgid "Path or target"
+msgstr "Ruta o destino"
+
+#: src/splent_io/splent_feature_legacy_urls/forms.py:16
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:49
+msgid "Answer"
+msgstr "Respuesta"
+
+#: src/splent_io/splent_feature_legacy_urls/forms.py:18
+msgid "Any"
+msgstr "Cualquiera"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/gone.html:6
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/gone.html:12
+msgid "Gone"
+msgstr "Ya no existe"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/gone.html:13
+msgid "This address was answered once, and is not any more."
+msgstr "Esta dirección respondía antes, y ya no responde."
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/gone.html:14
+msgid "Back to the home page"
+msgstr "Volver a la página de inicio"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:3
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:8
+msgid "Admin"
+msgstr "Administración"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:19
+msgid ""
+"Addresses the site answered once and answers otherwise now: a permanent "
+"redirect (301, 308) to where it went, or gone (410). Each answers only "
+"when nothing else does."
+msgstr ""
+"Direcciones a las que el sitio respondía antes y ahora responde de otra "
+"forma: una redirección permanente (301, 308) adonde fueron, o retirada "
+"(410). Cada una responde solo cuando nada más lo hace."
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:20
+#, python-format
+msgid "Redirected: %(redirects)s. Gone: %(gone)s."
+msgstr "Redirigidas: %(redirects)s. Retiradas: %(gone)s."
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:35
+msgid "Clear"
+msgstr "Limpiar"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:36
+msgid "Filter"
+msgstr "Filtrar"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:41
+#, python-format
+msgid "%(num)s address"
+msgid_plural "%(num)s addresses"
+msgstr[0] "%(num)s dirección"
+msgstr[1] "%(num)s direcciones"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:41
+#, python-format
+msgid "page %(page)s of %(pages)s"
+msgstr "página %(page)s de %(pages)s"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:48
+msgid "Path"
+msgstr "Ruta"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:50
+msgid "Target"
+msgstr "Destino"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:51
+msgid "From"
+msgstr "Origen"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:68
+msgid "Pages"
+msgstr "Páginas"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:70
+msgid "Previous"
+msgstr "Anterior"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:71
+msgid "Next"
+msgstr "Siguiente"
+
+#: src/splent_io/splent_feature_legacy_urls/templates/legacy_urls/admin/urls.html:76
+msgid "No address matches."
+msgstr "Ninguna dirección coincide."
+
