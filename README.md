@@ -94,7 +94,9 @@ splent feature:add splent_feature_legacy_urls
 
 It requires no other feature; the screen needs a signed-in administrator,
 so it reads the account from auth. In the OpenHubs line it is an optional
-feature of the repository layer (`docs/openhubs_spl.uvl.patch`).
+feature of the repository layer (`repositorio`, added by
+`docs/openhubs_spl.uvl.patch`), with `legacy_urls => auth`: the screen of
+the old addresses is for administrators.
 
 ## Develop
 
