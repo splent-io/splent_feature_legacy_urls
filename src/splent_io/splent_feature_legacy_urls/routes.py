@@ -5,26 +5,22 @@ Read only. Rows come in through the import (splent feature:legacy_urls
 import), which checks them all before it writes any.
 """
 
-from flask import current_app, render_template, request, url_for
+from flask import render_template, request, url_for
 from splent_framework.decorators.decorators import role_required
+from splent_framework.roles import ADMIN_ROLES
+from splent_framework.urls import has_endpoint
 
 from splent_io.splent_feature_legacy_urls import legacy_urls_bp
 from splent_io.splent_feature_legacy_urls.forms import LegacyUrlFilterForm
 from splent_io.splent_feature_legacy_urls.services import LegacyUrlService
 
-#: Who may read them: the same administrators as the accounts screen.
-ADMIN_ROLES = ("admin",)
 
 #: Rows a page shows.
 PER_PAGE = 50
 
 
 def _panel_url():
-    return (
-        url_for("admin.dashboard")
-        if "admin.dashboard" in current_app.view_functions
-        else None
-    )
+    return url_for("admin.dashboard") if has_endpoint("admin.dashboard") else None
 
 
 @legacy_urls_bp.route("/admin/legacy-urls", methods=["GET"])
