@@ -37,6 +37,12 @@ def test_an_address_without_its_slash_finds_its_row(test_client, moved):
     """Whoever answered it 404: dataset's /doi route, in a product with
     it, finds no dataset of that DOI."""
     response = test_client.get("/doi/10.5281/zenodo.1")
+    if response.status_code == 308 and response.headers["Location"].endswith(
+        "/doi/10.5281/zenodo.1/"
+    ):
+        # A product with dataset's /doi/<pid>/ route: the router adds the
+        # slash first, and the row answers the address with it.
+        response = test_client.get("/doi/10.5281/zenodo.1/")
 
     assert response.status_code == 308
     assert response.headers["Location"] == "/doi/10.5281/zenodo.2/"
