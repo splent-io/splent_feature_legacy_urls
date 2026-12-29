@@ -12,10 +12,9 @@ They answer only an address nothing else answers: a request the hub
 would answer 404 (redirects.py). A route of the hub always wins.
 """
 
-from datetime import datetime, timezone
-
 from sqlalchemy.dialects import mysql
 
+from splent_framework.dates import utcnow
 from splent_framework.db import db
 
 TABLE = "legacy_url"
@@ -43,12 +42,6 @@ PathType = db.String(PATH_LENGTH).with_variant(
     "mysql",
     "mariadb",
 )
-
-
-def utcnow() -> datetime:
-    """Now, in UTC, without the zone, the way every DateTime column here
-    stores it."""
-    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 class LegacyUrl(db.Model):

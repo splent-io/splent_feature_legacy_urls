@@ -33,7 +33,3 @@ def _register_menu():
         order=96,
         match="legacy_urls.admin_",
     )
-
-
-def inject_context_vars(app):
-    return {}
